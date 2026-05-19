@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabase";
+import Card from "../../components/Card";
+import Button from "../../components/Button";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -53,15 +55,13 @@ export default function LoginPage() {
 
       {/* Card */}
       <div className="relative w-full max-w-sm">
-        <div className="bg-white/95 backdrop-blur-2xl p-8 md:p-12 rounded-3xl shadow-2xl border border-white/40">
+        <Card className="p-8 md:p-12">
           {/* Logo & Header */}
           <div className="text-center mb-10 animate-fadeInUp">
-            <div className="w-24 h-24 bg-gradient-primary rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-lg ring-4 ring-blue-100">
-              <span className="text-5xl">☀️</span>
-            </div>
+            <div className="w-24 h-24 bg-gradient-primary rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-lg ring-4 ring-blue-100"><span className="text-5xl">☀️</span></div>
             <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-3">CheerMeUp</h1>
             <p className="text-lg font-semibold text-blue-600 mb-2">Meet & Connect</p>
-            <p className="text-gray-600 text-sm">Find people nearby for amazing experiences</p>
+            <p className="muted text-sm">Find people nearby for amazing experiences</p>
           </div>
 
           {/* Form */}
@@ -79,23 +79,9 @@ export default function LoginPage() {
               />
             </div>
 
-            <button
-              onClick={handleLogin}
-              disabled={isLoading}
-              className="w-full gradient-primary hover:shadow-lg text-white font-bold py-4 rounded-2xl transition transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-lg flex items-center justify-center gap-2 shadow-lg"
-            >
-              {isLoading ? (
-                <>
-                  <span className="inline-block animate-spin">⏳</span>
-                  Sending Link...
-                </>
-              ) : (
-                <>
-                  <span>🚀</span>
-                  Continue with Email
-                </>
-              )}
-            </button>
+            <Button variant="primary" onClick={handleLogin} className="w-full py-4" disabled={isLoading}>
+              {isLoading ? <><span className="inline-block animate-spin">⏳</span>Sending Link...</> : <><span>🚀</span>Continue with Email</>}
+            </Button>
 
             {message && (
               <div className={`p-4 rounded-2xl text-center font-medium text-sm animate-fadeIn ${
@@ -109,11 +95,11 @@ export default function LoginPage() {
           </div>
 
           {/* Footer */}
-          <div className="mt-8 pt-6 border-t border-gray-100 text-center text-xs text-gray-500">
+          <div className="mt-8 pt-6 border-t border-gray-100 text-center text-xs muted">
             <p>You'll receive a magic link to sign in</p>
             <p className="mt-2">No password needed</p>
           </div>
-        </div>
+        </Card>
 
         {/* Decorative Bottom */}
         <div className="mt-8 text-center text-gray-400 text-sm">

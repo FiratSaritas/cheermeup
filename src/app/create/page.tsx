@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabase";
 import dynamic from "next/dynamic";
 import { formatTimeInUserTimeZone } from "../../lib/timezone";
+import Card from "../../components/Card";
+import Button from "../../components/Button";
 
 const Map = dynamic(() => import("../../components/Map"), {
   ssr: false,
@@ -194,13 +196,11 @@ export default function CreateOffer() {
   if (success) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-blue-100 flex items-center justify-center p-6">
-        <div className="bg-white/95 backdrop-blur-xl p-12 rounded-3xl shadow-2xl text-center border border-white/40 max-w-md">
+        <Card className="p-12 text-center max-w-md">
           <div className="text-6xl animate-scale-bounce mb-6">{isEditMode ? "✏️" : "✨"}</div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">
-            {isEditMode ? "Offer Updated!" : "Offer Posted!"}
-          </h2>
-          <p className="text-gray-600 font-medium text-lg">People nearby can see it now</p>
-        </div>
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">{isEditMode ? "Offer Updated!" : "Offer Posted!"}</h2>
+          <p className="muted font-medium text-lg">People nearby can see it now</p>
+        </Card>
       </div>
     );
   }
@@ -208,37 +208,26 @@ export default function CreateOffer() {
   if (isCheckingOffers) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-blue-100 flex items-center justify-center p-6">
-        <div className="bg-white/95 backdrop-blur-xl p-12 rounded-3xl shadow-2xl text-center border border-white/40 max-w-md">
+        <Card className="p-12 text-center max-w-md">
           <div className="text-6xl animate-pulse mb-6">⏳</div>
           <h2 className="text-2xl font-bold text-gray-900">Loading...</h2>
-        </div>
+        </Card>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-[#f8fafc] px-6 sm:px-8 py-10">
-      <div className="max-w-2xl mx-auto">
+      <div className="container max-w-2xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => window.location.href = "/"}
-              className="btn-secondary"
-            >
-              <span className="text-base">←</span>
-            </button>
+            <Button variant="ghost" onClick={() => (window.location.href = "/")} className="px-3 py-2">←</Button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-3xl font-black text-gray-900">
-                  {isEditMode ? "✏️ Edit Offer" : "✨ Create Offer"}
-                </h1>
-                {isEditMode && (
-                  <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">
-                    ACTIVE
-                  </span>
-                )}
+                <h1 className="text-3xl font-black text-gray-900">{isEditMode ? "✏️ Edit Offer" : "✨ Create Offer"}</h1>
+                {isEditMode && <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">ACTIVE</span>}
               </div>
-              <p className="text-sm text-gray-500 font-medium">Step {step} of {isEditMode ? 2 : 3}</p>
+              <p className="muted text-sm">Step {step} of {isEditMode ? 2 : 3}</p>
             </div>
           </div>
         </div>
@@ -256,7 +245,7 @@ export default function CreateOffer() {
           ))}
         </div>
 
-        <div className="bg-white rounded-[32px] shadow-xl border border-slate-200 p-6 md:py-4 px-6">
+        <Card className="p-6 md:py-4 px-6">
           {error && (
             <div className="bg-red-50 border-2 border-red-200 text-red-700 px-6 py-4 rounded-2xl mb-6 text-sm font-medium">
               ⚠️ {error}
@@ -304,13 +293,7 @@ export default function CreateOffer() {
 />
               </div>
 
-              <button
-                onClick={() => setStep(2)}
-                disabled={!title.trim() || isLoading}
-                className="w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 hover:from-purple-600 hover:via-blue-600 hover:to-cyan-600 disabled:from-gray-300 disabled:to-gray-300 py-4 px-6 rounded-3xl font-bold text-white transition transform hover:scale-105 active:scale-95 shadow-xl text-base flex items-center justify-center gap-3"
-              >
-                Next Step →
-              </button>
+              <Button variant="primary" onClick={() => setStep(2)} disabled={!title.trim() || isLoading} className="w-full py-4">Next Step →</Button>
             </div>
           )}
 
@@ -321,19 +304,9 @@ export default function CreateOffer() {
                   📍 Where are you?
                 </label>
 
-                <button
-                  onClick={useMyLocation}
-                  disabled={isLoading || useCurrentLocation}
-                  className="w-full mb-6 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 disabled:from-gray-300 disabled:to-gray-300 py-4 px-6 rounded-3xl font-bold text-white transition transform hover:scale-105 shadow-xl flex items-center justify-center gap-3"
-                >
-                  {useCurrentLocation ? (
-                    <>
-                      <span className="inline-block animate-spin mr-3">⌛</span> Getting your location...
-                    </>
-                  ) : (
-                    "🎯 Use My Current Location"
-                  )}
-                </button>
+                <Button variant="primary" onClick={useMyLocation} disabled={isLoading || useCurrentLocation} className="w-full mb-6 py-4">
+                  {useCurrentLocation ? <><span className="inline-block animate-spin mr-3">⌛</span>Getting your location...</> : "🎯 Use My Current Location"}
+                </Button>
 
                 <p className="text-sm text-gray-600 text-center mb-6 font-medium">or tap on the map below</p>
 
@@ -350,29 +323,13 @@ export default function CreateOffer() {
                 </div>
 
                 {lat && lng && (
-                  <div className="bg-green-50 border-2 border-green-200 p-4 rounded-2xl text-sm text-green-700 font-medium">
-                    ✅ Location selected: {lat.toFixed(3)}°N, {lng.toFixed(3)}°E
-                  </div>
+                  <div className="bg-green-50 border-2 border-green-200 p-4 rounded-2xl text-sm text-green-700 font-medium">✅ Location selected: {lat.toFixed(3)}°N, {lng.toFixed(3)}°E</div>
                 )}
               </div>
 
               <div className="flex gap-4">
-                <button
-                  onClick={() => setStep(1)}
-                  className="flex-1 bg-gray-100 hover:bg-gray-200 py-4 px-6 rounded-2xl font-bold transition text-base flex items-center justify-center gap-3"
-                  disabled={isLoading}
-                >
-                  <span className="text-base">←</span>
-                  Back
-                </button>
-                <button
-                  onClick={() => setStep(3)}
-                  disabled={!lat || !lng || isLoading}
-                  className="flex-1 bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 hover:from-purple-600 hover:via-blue-600 hover:to-cyan-600 disabled:from-gray-300 disabled:to-gray-300 py-4 px-6 rounded-2xl font-bold text-white transition transform hover:scale-105 active:scale-95 shadow-xl text-base flex items-center justify-center gap-3"
-                >
-                  <span className="text-base">➡️</span>
-                  Next Step
-                </button>
+                <Button variant="ghost" onClick={() => setStep(1)} className="flex-1 py-4" disabled={isLoading}>← Back</Button>
+                <Button variant="primary" onClick={() => setStep(3)} className="flex-1 py-4" disabled={!lat || !lng || isLoading}>➡️ Next Step</Button>
               </div>
             </div>
           )}
@@ -431,7 +388,7 @@ export default function CreateOffer() {
                 />
               </div>
 
-              <div className="bg-gradient-to-r from-purple-50 via-blue-50 to-cyan-50 border-2 border-blue-200 p-6 rounded-3xl text-sm text-gray-800">
+                <div className="bg-gradient-to-r from-purple-50 via-blue-50 to-cyan-50 border-2 border-blue-200 p-6 rounded-3xl text-sm text-gray-800">
                 <p className="font-bold mb-3 text-lg">📋 Your offer preview:</p>
                 <div className="space-y-2">
                   <p><strong className="text-lg">{title}</strong></p>
@@ -441,35 +398,15 @@ export default function CreateOffer() {
                 </div>
               </div>
 
-              <div className="flex gap-4">
-                <button
-                  onClick={() => setStep(2)}
-                  className="flex-1 bg-gray-100 hover:bg-gray-200 py-4 px-6 rounded-2xl font-bold transition text-base flex items-center justify-center gap-3"
-                  disabled={isLoading}
-                >
-                  <span className="text-base">←</span>
-                  Back
-                </button>
-                <button
-                  onClick={createOffer}
-                  disabled={isLoading}
-                className="w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 hover:from-purple-600 hover:via-blue-600 hover:to-cyan-600 disabled:from-gray-300 disabled:to-gray-300 py-4 px-6 rounded-3xl font-bold text-white transition transform hover:scale-105 active:scale-95 shadow-xl text-base flex items-center justify-center gap-3"
-                >
-                  {isLoading ? (
-                    <>
-                      <span className="inline-block animate-spin mr-3">⌛</span> Posting...
-                    </>
-                  ) : (
-                    <>
-                      <span className="text-base">🚀</span>
-                      Post Offer
-                    </>
-                  )}
-                </button>
+                <div className="flex gap-4">
+                <Button variant="ghost" onClick={() => setStep(2)} className="flex-1 py-4" disabled={isLoading}>← Back</Button>
+                <Button variant="primary" onClick={createOffer} className="flex-1 py-4" disabled={isLoading}>
+                  {isLoading ? <><span className="inline-block animate-spin mr-3">⌛</span>Posting...</> : <><span className="text-base">🚀</span>Post Offer</>}
+                </Button>
               </div>
             </div>
           )}
-        </div>
+        </Card>
       </div>
     </div>
   );

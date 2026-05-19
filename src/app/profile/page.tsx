@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabase";
+import Card from "../../components/Card";
+import Button from "../../components/Button";
 
 export default function ProfilePage() {
   const [username, setUsername] = useState("");
@@ -77,29 +79,25 @@ export default function ProfilePage() {
   if (success) {
     return (
       <main className="min-h-screen flex justify-center items-center bg-gradient-to-br from-white via-blue-50 to-blue-100 px-4 py-8">
-        <div className="bg-white/95 backdrop-blur-md p-8 md:p-12 rounded-[32px] shadow-2xl text-center border border-white/40 max-w-sm w-full">
+        <Card className="p-12 text-center max-w-sm w-full">
           <p className="text-6xl mb-6 animate-scale-bounce">✅</p>
           <h2 className="text-3xl font-bold text-gray-900 mb-3">Profile Saved!</h2>
-          <p className="text-gray-600 text-lg">Redirecting to map...</p>
-        </div>
+          <p className="muted text-lg">Redirecting to map...</p>
+        </Card>
       </main>
     );
   }
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-blue-100">
-      <div className="max-w-2xl mx-auto px-6 sm:px-8 py-8">
-        {/* Header Card */}
-        <div className="bg-white rounded-[32px] shadow-xl overflow-hidden border border-slate-200 p-8 md:p-10 mb-6">
-          <div className="text-center">
-            <div className="text-5xl mb-4">👤</div>
-            <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Your Profile</h1>
-            <p className="text-slate-600">Let others know who you are</p>
-          </div>
-        </div>
+      <div className="container max-w-2xl mx-auto px-6 sm:px-8 py-8">
+        <Card className="p-8 mb-6 text-center">
+          <div className="text-5xl mb-4">👤</div>
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Your Profile</h1>
+          <p className="muted">Let others know who you are</p>
+        </Card>
 
-        {/* Form Card */}
-        <div className="bg-white rounded-[32px] shadow-xl overflow-hidden border border-slate-200 p-8 md:p-10">
+        <Card className="p-8">
           {/* Error Message */}
           {error && (
             <div className="bg-red-50 border border-red-200 text-red-700 px-5 py-4 rounded-[20px] mb-6 text-sm font-semibold flex items-start gap-3">
@@ -142,39 +140,17 @@ export default function ProfilePage() {
 
             {/* Buttons */}
             <div className="flex gap-3 pt-6">
-              <button
-                onClick={saveProfile}
-                disabled={loading}
-                className="flex-1 btn-primary rounded-[16px] py-3 font-bold transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {loading ? (
-                  <>
-                    <span className="inline-block animate-spin">⏳</span>
-                    Saving...
-                  </>
-                ) : (
-                  <>
-                    <span>💾</span>
-                    Save Profile
-                  </>
-                )}
-              </button>
+              <Button variant="primary" onClick={saveProfile} className="flex-1 py-3" disabled={loading}>
+                {loading ? (<><span className="inline-block animate-spin">⏳</span>Saving...</>) : (<><span>💾</span>Save Profile</>) }
+              </Button>
 
-              <button
-                onClick={() => (window.location.href = "/")}
-                className="flex-1 btn-secondary rounded-[16px] py-3 font-bold transition disabled:opacity-50"
-                disabled={loading}
-              >
-                Skip for Now
-              </button>
+              <Button variant="ghost" onClick={() => (window.location.href = "/")} className="flex-1 py-3" disabled={loading}>Skip for Now</Button>
             </div>
           </div>
 
           {/* Footer Note */}
-          <p className="text-center text-xs text-slate-500 mt-8 leading-relaxed">
-            💡 You can always update this later from the map screen
-          </p>
-        </div>
+          <p className="text-center text-xs muted mt-8 leading-relaxed">💡 You can always update this later from the map screen</p>
+        </Card>
       </div>
     </main>
   );
